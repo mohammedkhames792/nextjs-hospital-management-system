@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "react-day-picker/style.css";
+
+/* ---------- Design tokens (dark-first) ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #080d1a;
+  --sidebar: #0d1424;
+  --card: #111c30;
+  --elevated: #172540;
+  --line: #1f2d47;
+  --fg: #f8fafc;
+  --muted: #94a3b8;
+  --ink-primary: #a5b4fc;
+  --ink-secondary: #c4b5fd;
+  --ink-info: #67e8f9;
+  --ink-success: #34d399;
+  --ink-warning: #fbbf24;
+  --ink-danger: #fca5a5;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+html.light {
+  color-scheme: light;
+  --bg: #f1f5f9;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --elevated: #f8fafc;
+  --line: #e2e8f0;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --ink-primary: #4338ca;
+  --ink-secondary: #6d28d9;
+  --ink-info: #0e7490;
+  --ink-success: #047857;
+  --ink-warning: #b45309;
+  --ink-danger: #b91c1c;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -14px rgba(15, 23, 42, 0.18);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-primary: #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-accent: #22d3ee;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-info: var(--ink-info);
+  --color-ink-success: var(--ink-success);
+  --color-ink-warning: var(--ink-warning);
+  --color-ink-danger: var(--ink-danger);
+  --shadow-card: var(--shadow-card);
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/*
+ * Global defaults live in `@layer base` on purpose: Tailwind utilities sit in a later layer,
+ * so `border-danger`, `focus:border-primary`, `outline-none`, … can override them. Un-layered
+ * rules would always win over every utility class.
+ */
+@layer base {
+  html,
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    border-color: var(--line);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.4);
+  }
+
+  :focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- React Day Picker theming ---------- */
+.rdp-root {
+  --rdp-accent-color: #6366f1;
+  --rdp-accent-background-color: rgba(99, 102, 241, 0.18);
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+  --rdp-selected-border: 2px solid #6366f1;
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+.rdp-root .rdp-chevron {
+  fill: var(--muted);
+}
+.rdp-root .rdp-weekday {
+  color: var(--muted);
+  font-weight: 500;
+}
+.rdp-root .rdp-today:not(.rdp-selected) .rdp-day_button {
+  color: var(--ink-info);
+  font-weight: 700;
+}
+.rdp-root .rdp-selected .rdp-day_button {
+  background: #6366f1;
+  color: #fff;
+  border-color: #6366f1;
+}
+.rdp-root .rdp-outside {
+  opacity: 0.4;
+}
+.rdp-root .rdp-day_button:hover:not(:disabled) {
+  background: var(--elevated);
+}
+.rdp-root .rdp-selected .rdp-day_button:hover {
+  background: #6366f1;
+}
+
+.hms-calendar .rdp-root {
+  --rdp-day-height: 64px;
+  --rdp-day-width: 64px;
+  --rdp-day_button-height: 56px;
+  --rdp-day_button-width: 56px;
+}
+
+@media (max-width: 640px) {
+  .hms-calendar .rdp-root {
+    --rdp-day-height: 44px;
+    --rdp-day-width: 44px;
+    --rdp-day_button-height: 40px;
+    --rdp-day_button-width: 40px;
+  }
+}
+
+/* ---------- Motion & print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+@media print {
+  aside,
+  header.sticky,
+  footer {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
