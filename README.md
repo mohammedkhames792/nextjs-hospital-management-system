@@ -19,6 +19,7 @@ Crafted around a dark-first healthcare SaaS palette (`#080D1A` background, `#0D1
 ## Table of Contents
 
 - [Demo Access](#demo-access)
+- [Live Demo](#live-demo)
 - [Screenshots & Preview](#screenshots--preview)
 - [Key Highlights & Architecture Principles](#key-highlights--architecture-principles)
 - [Tech Stack](#tech-stack)
@@ -30,6 +31,9 @@ Crafted around a dark-first healthcare SaaS palette (`#080D1A` background, `#0D1
 - [Author](#author)
 
 ---
+## Live demo
+
+[Open the live demo](https://nextjs-hospital-management-system.vercel.app/)
 
 ## Demo Access
 
